@@ -222,51 +222,68 @@ function briefText(){
   lines.push('',field('message'),'','From '+field('client'),field('email'));
   return lines.join('\n');
 }
+const hasInbox=/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]{30,}\/exec$/.test(brief.action);
+let lastRequest=null;
 brief.onsubmit=async e=>{
   e.preventDefault();
   if(sending||!validBrief())return;
   const data=new FormData(brief);
   const field=name=>String(data.get(name)||'').trim();
   if(field('_honey'))return;
-  const body=new URLSearchParams({
-    name:field('client'),email:field('email'),project:field('service'),
-    deadline:field('deadline')||'Flexible',brief_link:field('briefLink')||'Not provided',
-    budget_USD:field('budget')||'Not specified',message:field('message'),
-    _subject:field('_subject')+' — '+field('service'),_url:field('_url'),_template:'table',_honey:''
-  });
+  if(!hasInbox){
+    emailFallback('Direct submission is unavailable.');
+    return;
+  }
+  const body=new URLSearchParams();
+  for(const name of ['client','email','service','deadline','briefLink','budget','message','_honey']){
+    body.set(name,field(name));
+  }
+  const content=body.toString();
+  if(!lastRequest||lastRequest.content!==content){
+    const bytes=crypto.getRandomValues(new Uint8Array(16));
+    const id=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+    lastRequest={content,id};
+  }
+  const {id}=lastRequest;
+  body.set('requestId',id);
   const fields=Array.from(brief.elements).filter(el=>!el.disabled);
   sending=true;
   fields.forEach(el=>el.disabled=true);
   sendLabel.textContent='Sending…';
-  showStatus('pending','Sending your request…');
+  showStatus('pending','Saving your project request…');
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),20000);
+  const timer=setTimeout(()=>controller.abort(),40000);
+  let failure='';
   try{
-    const response=await fetch('https://formsubmit.co/ajax/'+address,{
-      method:'POST',headers:{Accept:'application/json'},body,
-      credentials:'omit',signal:controller.signal
+    const response=await fetch(brief.action,{
+      method:'POST',body,credentials:'omit',redirect:'follow',signal:controller.signal
     });
+    if(!response.ok)throw Error('No receipt');
     const result=await response.json();
-    if(/activat|confirm your email|verify your email/i.test(result.message||'')){
-      emailFallback('The studio inbox is awaiting activation. Your details are still here.');
-      return;
+    if(result.state==='saved'&&result.requestId===id){
+      lastRequest=null;
+      brief.reset();
+      showStatus('success','Thanks! Your request was saved. I’ll get back to you within 2–3 days. Reference '+id.slice(0,8)+'.');
+    }else if(result.state==='invalid'){
+      failure='Please check your email, link and project details.';
+    }else if(result.state==='busy'){
+      failure='Please wait a minute and try again. Your details are still here.';
+    }else{
+      failure='I couldn’t confirm your request. Please try again with the same details.';
     }
-    if(!response.ok||!(result.success===true||result.success==='true')){
-      emailFallback('Your request couldn’t be sent. Please try again.');
-      return;
-    }
-    brief.reset();
-    showStatus('success','Thanks! Your request was submitted. I’ll get back to you within 2–3 days.');
   }catch{
-    emailFallback('I couldn’t confirm delivery. Your details are still here.');
+    failure='I couldn’t confirm your request. Your details are still here. Try again or use email.';
   }finally{
     clearTimeout(timer);
     sending=false;
     fields.forEach(el=>el.disabled=false);
     sendLabel.textContent=readyLabel;
   }
+  if(failure)emailFallback(failure);
 };
 sendLabel.textContent=readyLabel;
+one('#sendRequest').disabled=false;
+
 one('#copy').onclick=async()=>{
   if(sending||!validBrief())return;
   const value=briefText();
