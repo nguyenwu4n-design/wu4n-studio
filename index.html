@@ -8,8 +8,8 @@
 <title>WU4N Studio — Make It Move</title>
 <link rel="icon" href="quan.png">
 <link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=4f9f22a6755d">
-<script src="studio.js?v=86730254a5f7" defer></script>
+<link rel="stylesheet" href="style.css?v=61c091937749">
+<script src="studio.js?v=81910f15edbf" defer></script>
 </head>
 <body id="home">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +23,7 @@
 <header class="wrap mast">
 <a href="#home" class="logo" aria-label="WU4N Studio home"><svg><use href="#wordmark"/></svg></a>
 <nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">About me</a><a href="#contact">Contact</a></nav>
+<div id="language" role="group" aria-label="Language / Ngôn ngữ"><button type="button" lang="vi" data-lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt" aria-pressed="false">VI</button><button type="button" lang="en" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button></div>
 <a class="pill project" href="#contact">Start a project <span aria-hidden="true">+</span></a>
 <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
 </header>
@@ -98,11 +99,28 @@
 <form id="brief" action="https://script.google.com/macros/s/AKfycbzkkeHfTG6DBLzpEPG5AvZuzkBWVB55pTGslUqaWFbPAi8M86V4buXxcD729CoEirw6oA/exec" method="post" aria-describedby="reviewTime">
 <noscript>Please email your project details to <a href="mailto:nguyenwu4n@gmail.com">nguyenwu4n@gmail.com</a>.</noscript>
 <div class="trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label>Your name<input name="client" autocomplete="name" maxlength="70" required></label><label>Your email<input name="email" type="email" autocomplete="email" maxlength="100" required></label></div>
-<div class="row"><label>Project type<select name="service"><option>Shorts Video</option><option>VFX Editing</option><option>Social Design</option><option>Packaging</option><option>Brand Design</option><option selected>Other / Not sure yet</option></select></label><label>Deadline <span>(optional)</span><input name="deadline" placeholder="A date or timeframe" maxlength="70"></label></div>
-<label>Brief link <span>(optional)</span><input name="briefLink" type="url" inputmode="url" placeholder="https://…  Google Drive, Notion or Dropbox" autocomplete="off" spellcheck="false" autocapitalize="none" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="Use a link starting with https:// or http://" maxlength="1500"></label>
-<label>Your budget (USD) <span>(optional)</span><input name="budget" type="text" placeholder="An amount or a range" maxlength="80"></label>
-<label>Project details<textarea name="message" placeholder="What do you need? Include quantities, formats, dimensions or video length." rows="4" maxlength="900" required></textarea></label>
+<div class="row">
+<label><b data-vi="Họ tên">Your name</b><input name="client" autocomplete="name" maxlength="70" required></label>
+<label><b data-vi="Kênh liên hệ">Preferred contact</b><select name="channel" id="channel"><option selected>Email</option><option>Zalo</option><option>WhatsApp</option><option>Discord</option><option>Telegram</option></select></label>
+</div>
+<label><b id="channelLabel">Email address</b><input id="contactValue" name="contact" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="100" required></label>
+<div class="row">
+<label><b data-vi="Loại dự án">Project type</b><select name="service"><option value="Shorts Video">Shorts Video</option><option value="VFX Editing">VFX Editing</option><option value="Social Design">Social Design</option><option value="Packaging">Packaging</option><option value="Brand Design">Brand Design</option><option value="Other / Not sure yet" selected>Other / Not sure yet</option></select></label>
+<label><b data-vi="Hạn bàn giao">Deadline</b> <span class="opt">(optional)</span><input name="deadline" type="date" min="0001-01-01" max="9999-12-31"></label>
+</div>
+<label><b data-vi="Link brief">Brief link</b> <span class="opt">(optional)</span><input name="briefLink" type="url" inputmode="url" placeholder="https://…  Google Drive, Notion, Dropbox" autocomplete="off" spellcheck="false" autocapitalize="none" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="Use an http:// or https:// link" maxlength="1500"></label>
+<fieldset id="money">
+<legend><b data-vi="Ngân sách dự kiến">Your budget</b> <span class="opt">(optional)</span></legend>
+<div class="pair">
+<label class="amount" data-unit="USD"><strong>USD</strong><input name="usd" type="number" min="0" step="0.01" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="rateText"></label>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>
+<label class="amount" data-unit="VND"><strong>VND</strong><input name="vnd" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="rateText"></label>
+</div>
+<div id="rateText"><span id="rateNote"></span><a id="rateSource" href="https://frankfurter.dev/currencies/vnd/" rel="noopener noreferrer" target="_blank" hidden>Frankfurter</a></div>
+<output id="conversion" aria-live="polite"></output>
+</fieldset>
+<label><b data-vi="Mô tả dự án">Project details</b><textarea name="message" placeholder="What do you need? Include quantities, formats, dimensions or video length." rows="4" maxlength="900" required></textarea></label>
+
 <p id="reviewTime"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span>I’ll review your request and reply within <strong>2–3 days.</strong></span></p>
 <div class="row actions"><button type="submit" class="pill" id="sendRequest" disabled><span id="sendLabel">Send request</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17 17 3M4 3h13v13"/></svg></button><button class="line" id="copy" type="button">Copy brief</button></div>
 <div class="small" role="status" aria-live="polite" aria-atomic="true" id="status"></div>

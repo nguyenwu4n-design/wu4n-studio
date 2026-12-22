@@ -112,3 +112,68 @@ dialog{color:var(--ink);background:var(--paper);padding:0;border:0;max-height:92
 #status[data-state="error"]{background:#ffebe3;color:#822a17}
 #status[data-state="success"]{background:#d5f4e9;color:#134736}
 #brief .actions{flex-wrap:wrap}
+
+/* Bilingual navigation and quote form */
+.mast{grid-template-columns:auto 1fr auto auto;gap:clamp(14px,2vw,38px)}
+.mast nav{justify-self:center;gap:clamp(20px,2.8vw,55px)}
+#language{display:flex;align-items:center;background:rgba(255,255,255,.32);border-radius:99px;padding:3px;gap:1px;font-size:14px;letter-spacing:0}
+#language button{border-radius:99px;min-height:34px;min-width:40px;padding:.5em .65em;transition:background-color .15s}
+#language [aria-pressed=true]{background:var(--ink);color:var(--lemon)}
+#language [aria-pressed=false]:hover{background:#fff9}
+#brief {padding:0;min-width:0}
+#brief label,#brief legend{line-height:1.3;letter-spacing:-.018em}
+#brief input,#brief select,#brief textarea{min-width:0;letter-spacing:-.012em}
+#brief input:not([type=checkbox]),#brief select{height:48px;line-height:normal}
+#brief input:focus,#brief textarea:focus,#brief select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+#brief input[type=date]{color-scheme:light;appearance:none;cursor:pointer}
+#brief input[type=date]::-webkit-date-and-time-value{text-align:left}
+#brief input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
+#brief .opt{font-weight:400;font-size:.86em;color:#5b5c5f}
+#brief .row{align-items:flex-end}
+#brief .actions{align-items:center}
+#money{min-inline-size:0;border:none;margin:0 0 1rem;padding:0}
+#money legend{padding:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:.62rem;margin:.4rem 0}
+.pair svg{width:100%;color:var(--blue)}
+#brief .amount{position:relative;display:flex;align-items:center;margin:0}
+.amount strong{position:absolute;left:12px;font-size:.79rem;letter-spacing:.03em;line-height:1;color:var(--blue);pointer-events:none}
+#brief .amount input{margin:0;padding-inline:3.6rem .6rem;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums;font-size:1.04rem}
+.amount input::-webkit-inner-spin-button,.amount input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#brief .amount.estimate input{background:#edf1ff;border-color:#b2bede;color:#102baa}
+#rateText{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45em;font-size:.845rem;line-height:1.45;color:#535459;letter-spacing:-.014em}
+#rateText a{text-decoration:underline;font-weight:500}
+#conversion:not(:empty){display:block;color:#1536d8;margin-top:5px;font-size:.95rem;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em}
+:lang(vi) .lead h1{font-size:min(8.45vw,9.2rem);line-height:1.19;letter-spacing:-.025em}
+:lang(vi) .lead p{letter-spacing:-.018em;line-height:1.38}
+:lang(vi) h2{font-size:clamp(3.65rem,7vw,8rem);line-height:1.18;letter-spacing:-.02em}
+:lang(vi) .repeat{line-height:1.35}
+:lang(vi) summary,:lang(vi) .caption strong,:lang(vi) h3{letter-spacing:-.035em;line-height:1.16}
+:lang(vi) #services h2 br{display:block}
+:lang(vi) .about p:first-child{line-height:1.23}
+:lang(vi) #detailTitle{line-height:1.22}
+:lang(vi) .caption span{line-height:1.3}
+@media(min-width:761px) and (max-width:950px){
+ .mast{gap:12px}.mast .logo{width:105px}.mast nav{gap:15px;font-size:.95rem}.mast .project{font-size:.91rem;gap:.5em;padding-inline:1em}
+ .split{grid-template-columns:41% 59%}
+ #brief .row{gap:12px}.contact-lead h2{font-size:6.65vw}
+ #brief .opt{font-size:.8em}
+}
+@media(max-width:760px){
+ .mast{gap:10px}.mast nav{left:0}.mast #language{margin-left:auto}.mast .project{margin-left:0}
+ :lang(vi) .lead h1{font-size:min(15.15vw,86px);line-height:1.18}
+ :lang(vi) h2{font-size:clamp(3.1rem,11.25vw,5.7rem)}
+ :lang(vi) #services h2 br{display:none}
+ #brief .row{column-gap:12px;row-gap:0}
+}
+@media(max-width:510px){
+ .mast .project{display:none}.mast{gap:14px}.mast .logo{width:clamp(103px,29vw,128px)}
+ #language button{min-height:34px;min-width:39px}
+ #brief .pair{gap:.35rem;grid-template-columns:minmax(0,.9fr) 18px minmax(0,1.1fr)}
+ #brief .amount strong{left:9px;font-size:.74rem}
+ #brief .amount input{padding-inline:2.85rem .25rem;font-size:1rem}
+ #brief .row.actions{gap:1rem}#brief .actions .line{margin:0}
+ :lang(vi) .caption{flex-direction:column;gap:.38em}
+ :lang(vi) .caption span{max-width:100%;text-align:left}
+ :lang(vi) #controls{flex-wrap:wrap}
+}
+@media(max-width:370px){#brief .pair{grid-template-columns:1fr;gap:8px}#brief .pair svg{display:none}}
