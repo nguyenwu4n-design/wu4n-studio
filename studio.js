@@ -190,7 +190,7 @@ brief.addEventListener('input',()=>{notice.textContent=defaultMessage});
 function briefText(){
   const data=new FormData(brief);
   const field=name=>String(data.get(name)||'').trim();
-  const lines=['Hello WU4N,','','Could you send me a quote for this project?',
+  const lines=['Hi Quân,','','Could you send me a quote for this project?',
     'Project type: '+field('service'),'Deadline: '+(field('deadline')||'Flexible')];
   if(field('briefLink')) lines.push('Brief link: '+field('briefLink'));
   if(field('budget')) lines.push('Budget (USD): '+field('budget'));
