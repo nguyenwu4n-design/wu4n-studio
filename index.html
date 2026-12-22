@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#85ced1">
 <meta name="description" content="I’m Trung Quân, the video editor and designer behind WU4N Studio in Hanoi. Work with me on short videos, VFX, social graphics, packaging and brand identities.">
 <title>WU4N Studio — Make It Move</title>
-<link rel="icon" href="star.png">
+<link rel="icon" href="quan.png">
 <link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="studio.js" defer></script>
@@ -34,7 +34,33 @@
 <a href="#work" class="pill dark"><svg aria-hidden="true"><use href="#gridIcon"/></svg>View my work</a>
 </div>
 <div class="scene">
-<div class="float"><img src="star.png" alt="A smiling silver star wearing electric blue headphones" width="1254" height="1254" fetchpriority="high"></div>
+<div class="float">
+  <div class="portrait">
+    <img src="quan.png" alt="Quân smiling, with curly black hair and glasses" width="1254" height="1254" fetchpriority="high">
+    <svg class="blink" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Clip each eyelid inside its lens, in the original portrait coordinates. -->
+        <clipPath id="eyeLeft"><path d="M-119 -22Q-117 -68 -62 -73Q-12 -81 46 -82Q109 -81 110 -19L98 46Q96 69 77 69Q9 66 -49 56Q-117 42 -119 -22Z"/></clipPath>
+        <clipPath id="eyeRight"><path d="M-109 1Q-104 -76 -54 -83Q24 -100 73 -82Q110 -69 109 -13L99 50Q96 76 72 75L-72 66Q-108 65 -109 1Z"/></clipPath>
+        <path id="lidTop" d="M-125 -150H125V0Q0 48 -125 0Z"/>
+        <path id="lidBase" d="M-125 -6Q0 42 125 -6V128H-125Z"/>
+        <path id="lidLine" d="M-92 8Q0 35 92 8Q0 53 -92 8Z"/>
+      </defs>
+      <g transform="translate(410 767) rotate(14)">
+        <g clip-path="url(#eyeLeft)">
+          <use class="lower" href="#lidBase"/>
+          <g class="upper"><use href="#lidTop"/><use href="#lidLine" fill="#28191e"/></g>
+        </g>
+      </g>
+      <g transform="translate(728 857) rotate(16)">
+        <g clip-path="url(#eyeRight)">
+          <use class="lower" href="#lidBase"/>
+          <g class="upper"><use href="#lidTop"/><use href="#lidLine" fill="#28191e"/></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
 <svg class="twinkle t1" aria-hidden="true"><use href="#spark"/></svg>
 <svg class="twinkle t2" aria-hidden="true"><use href="#spark"/></svg>
 <svg class="twinkle t3" aria-hidden="true"><use href="#spark"/></svg>

@@ -33,14 +33,14 @@ function quiet(value){
 quiet(reduced.matches);
 reduced.addEventListener('change',e=>quiet(e.matches));
 one('#motion').onclick=()=>quiet(!html.classList.contains('quiet'));
-const image=one('.float img');
+const portrait=one('.portrait');
 one('.scene').addEventListener('pointermove',e=>{
   if(html.classList.contains('quiet')||e.pointerType!=='mouse')return;
   const box=e.currentTarget.getBoundingClientRect();
   const x=(e.clientX-box.left)/box.width-.5, y=(e.clientY-box.top)/box.height-.5;
-  image.style.transform='translate('+x*3+'%, '+y*3+'%) rotate('+(-9+x*7)+'deg)';
+  portrait.style.transform='translate('+x*3+'%, '+y*3+'%) rotate('+(5+x*7)+'deg)';
 });
-one('.scene').addEventListener('pointerleave',()=>image.style.removeProperty('transform'));
+one('.scene').addEventListener('pointerleave',()=>portrait.style.removeProperty('transform'));
 all('dialog').forEach(dialog=>{
   dialog.querySelector('.x').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{
