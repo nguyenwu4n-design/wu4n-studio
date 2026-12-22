@@ -181,6 +181,7 @@ one('#nextArt').onclick=()=>showArt((featured+1)%projects.length);
 
 const brief=one('#brief'), notice=one('#status'), sendLabel=one('#sendLabel');
 const address='nguyenwu4n@gmail.com';
+const readyLabel='Send to Quân';
 let sending=false;
 function showStatus(state,text){
   notice.dataset.state=state;
@@ -231,7 +232,7 @@ brief.onsubmit=async e=>{
     name:field('client'),email:field('email'),project:field('service'),
     deadline:field('deadline')||'Flexible',brief_link:field('briefLink')||'Not provided',
     budget_USD:field('budget')||'Not specified',message:field('message'),
-    _subject:field('_subject')+' — '+field('service'),_template:'table',_honey:''
+    _subject:field('_subject')+' — '+field('service'),_url:field('_url'),_template:'table',_honey:''
   });
   const fields=Array.from(brief.elements).filter(el=>!el.disabled);
   sending=true;
@@ -247,24 +248,25 @@ brief.onsubmit=async e=>{
     });
     const result=await response.json();
     if(/activat|confirm your email|verify your email/i.test(result.message||'')){
-      emailFallback('This form is awaiting email confirmation.');
+      emailFallback('The studio inbox is awaiting activation. Your details are still here.');
       return;
     }
     if(!response.ok||!(result.success===true||result.success==='true')){
-      emailFallback('Your request couldn’t be sent. Please try again or use email.');
+      emailFallback('Your request couldn’t be sent. Please try again.');
       return;
     }
     brief.reset();
-    showStatus('success','Thanks! Your request was sent. I’ll get back to you within 2–3 days.');
+    showStatus('success','Thanks! Your request was submitted. I’ll get back to you within 2–3 days.');
   }catch{
     emailFallback('I couldn’t confirm delivery. Your details are still here.');
   }finally{
     clearTimeout(timer);
     sending=false;
     fields.forEach(el=>el.disabled=false);
-    sendLabel.textContent='Send request';
+    sendLabel.textContent=readyLabel;
   }
 };
+sendLabel.textContent=readyLabel;
 one('#copy').onclick=async()=>{
   if(sending||!validBrief())return;
   const value=briefText();
