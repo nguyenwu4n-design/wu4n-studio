@@ -179,14 +179,38 @@ function showArt(i){
 cards.forEach(button=>button.onclick=()=>showArt(Number(button.dataset.art)));
 one('#nextArt').onclick=()=>showArt((featured+1)%projects.length);
 
-const brief=one('#brief'), notice=one('#status'), defaultMessage=notice.textContent;
+const brief=one('#brief'), notice=one('#status'), sendLabel=one('#sendLabel');
 const address='nguyenwu4n@gmail.com';
+let sending=false;
+function showStatus(state,text){
+  notice.dataset.state=state;
+  notice.textContent=text;
+}
+function emailFallback(message){
+  showStatus('error',message+' ');
+  const link=document.createElement('a');
+  const subject='WU4N project request — '+brief.elements.service.value;
+  link.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(briefText());
+  link.textContent='Email me your brief instead.';
+  notice.append(link);
+}
 one('#conceptContact').onclick=()=>{
   one('#detail').close();
+  if(sending)return;
   brief.elements.service.value=tags[featured];
-  notice.textContent=defaultMessage;
+  showStatus('','');
 };
-brief.addEventListener('input',()=>{notice.textContent=defaultMessage});
+brief.addEventListener('input',e=>{
+  if(!sending)showStatus('','');
+  e.target.setCustomValidity('');
+});
+function validBrief(){
+  for(const name of ['client','message']){
+    const input=brief.elements[name];
+    input.setCustomValidity(input.value.trim()?'':'Please fill in this field.');
+  }
+  return brief.reportValidity();
+}
 function briefText(){
   const data=new FormData(brief);
   const field=name=>String(data.get(name)||'').trim();
@@ -197,21 +221,60 @@ function briefText(){
   lines.push('',field('message'),'','From '+field('client'),field('email'));
   return lines.join('\n');
 }
-brief.onsubmit=e=>{
+brief.onsubmit=async e=>{
   e.preventDefault();
-  const subject='WU4N project inquiry — '+brief.elements.service.value;
-  notice.textContent='If your email app didn’t open, copy your brief and send it to '+address+'.';
-  location.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(briefText());
+  if(sending||!validBrief())return;
+  const data=new FormData(brief);
+  const field=name=>String(data.get(name)||'').trim();
+  if(field('_honey'))return;
+  const body=new URLSearchParams({
+    name:field('client'),email:field('email'),project:field('service'),
+    deadline:field('deadline')||'Flexible',brief_link:field('briefLink')||'Not provided',
+    budget_USD:field('budget')||'Not specified',message:field('message'),
+    _subject:field('_subject')+' — '+field('service'),_template:'table',_honey:''
+  });
+  const fields=Array.from(brief.elements).filter(el=>!el.disabled);
+  sending=true;
+  fields.forEach(el=>el.disabled=true);
+  sendLabel.textContent='Sending…';
+  showStatus('pending','Sending your request…');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch('https://formsubmit.co/ajax/'+address,{
+      method:'POST',headers:{Accept:'application/json'},body,
+      credentials:'omit',signal:controller.signal
+    });
+    const result=await response.json();
+    if(/activat|confirm your email|verify your email/i.test(result.message||'')){
+      emailFallback('This form is awaiting email confirmation.');
+      return;
+    }
+    if(!response.ok||!(result.success===true||result.success==='true')){
+      emailFallback('Your request couldn’t be sent. Please try again or use email.');
+      return;
+    }
+    brief.reset();
+    showStatus('success','Thanks! Your request was sent. I’ll get back to you within 2–3 days.');
+  }catch{
+    emailFallback('I couldn’t confirm delivery. Your details are still here.');
+  }finally{
+    clearTimeout(timer);
+    sending=false;
+    fields.forEach(el=>el.disabled=false);
+    sendLabel.textContent='Send request';
+  }
 };
 one('#copy').onclick=async()=>{
-  if(!brief.reportValidity())return;
+  if(sending||!validBrief())return;
   const value=briefText();
   try{
     await navigator.clipboard.writeText(value);
-    notice.textContent='Brief copied. Email it to '+address+'.';
+    showStatus('','Brief copied. You can also email it to '+address+'.');
   } catch {
     const area=document.createElement('textarea');
-    area.value=value;notice.textContent='Select and copy the brief below. Send it to '+address+'.';
+    area.value=value;area.readOnly=true;
+    showStatus('','Select and copy your brief below.');
     notice.append(area);area.focus();area.select();
   }
 };
