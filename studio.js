@@ -493,9 +493,9 @@ function wireLanguages(){
  }
  const set=(selector,vi,attr)=>all(selector).forEach((el,i)=>add(el,Array.isArray(vi)?vi[i]:vi,attr));
  const textNode=(selector,vi,i=0)=>add(Array.from(one(selector).childNodes).filter(n=>n.nodeType===3&&n.textContent.trim())[i],vi);
- set('.skip','Đến nội dung chính');
+ set('.skip','Đến nội dung chính');set('.about [data-folio]','Xem portfolio ↗');
  set('#navigation','Điều hướng chính','aria-label');
- set('#navigation a',['Dự án','Dịch vụ','Giới thiệu','Liên hệ']);
+ set('#navigation a',['Dự án','Dịch vụ','Portfolio','Liên hệ']);
  set('.logo','Trang chủ WU4N','aria-label');
  set('#menu','Trình đơn','aria-label');
  textNode('.mast .project','Gửi yêu cầu ');
@@ -509,7 +509,7 @@ function wireLanguages(){
  textNode('#work h2','Dự án nổi bật');
  set('.peek',['Xem video','Thử hiệu ứng','Xem bài đăng','Xem hai mẫu','Xem bộ nhận diện']);
  set('.caption strong',viServices);
- set('.caption span',['TERAVIA · Giới thiệu 3D','Pulse · Hiệu ứng tương tác','TERAVIA · Bài đăng','Zest và hộp đựng cốc','TERAVIA · Bộ nhận diện']);
+ set('.caption span',['TERAVIA · Giới thiệu 3D','Pulse · Hiệu ứng tương tác','TERAVIA · Bài đăng','Zest (minh họa AI) và hộp cốc','TERAVIA · Bộ nhận diện']);
  set('.piece img',['Mô hình 3D của TERAVIA','Bốn nhân vật bên thanh kiếm phát sáng trong TERAVIA','Lon nước vị quýt màu kem và cam','Áp phích TERAVIA ở trạm xe buýt'],'alt');
  set('#fxCover','Vòng hạt phát sáng màu xanh điện','aria-label');
  textNode('#services h2','Dịch ');textNode('#services h2','vụ',1);
@@ -544,6 +544,7 @@ function wireLanguages(){
  function apply(next){
    lang=next;
    html.lang=lang;
+   all('[data-folio]').forEach(a=>a.href='portfolio.html?lang='+lang);
    document.title=tr('WU4N Studio — Make It Move','WU4N Studio — Dựng phim & Thiết kế');
    jobs.forEach(f=>f());
    all('#language button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
@@ -566,4 +567,8 @@ function wireLanguages(){
  apply([query,pref].find(code=>code==='vi'||code==='en')||(/^vi\b/i.test(navigator.language)?'vi':'en'));
 }
 wireLanguages();
+const params=new URLSearchParams(location.search);
+const requestedService=params.get('service');
+if(tags.includes(requestedService))fields.service.value=requestedService;
+if(params.get('work')==='pulse')showArt(1);
 loadRate();
