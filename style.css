@@ -270,7 +270,6 @@ dialog[open]::backdrop{opacity:1}
 
 /* First visit: the title lifts in, the line is drawn, the star is stuck on. */
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
  html:not(.quiet,.ready){
   & .lead h1,& .lead p,& .lead .pill,& .intro>*{animation:lift .65s var(--out) both}
   & .lead h1 span,& .intro h1 span{animation:lift .65s .09s var(--out) both}

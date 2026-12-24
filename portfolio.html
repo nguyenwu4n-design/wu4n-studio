@@ -18,8 +18,9 @@
 <link rel="icon" type="image/png" href="icon-64.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('ready')})</script>
-<link rel="stylesheet" href="style.css?v=0d15ce5061ef"><link rel="stylesheet" href="portfolio.css?v=587b22545022"><script src="portfolio.js?v=f4de6b15a61e" defer blocking="render"></script><script src="motion.js?v=f91e753ff58b" defer></script>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>addEventListener('pagereveal',e=>{if(!e.viewTransition)return;document.documentElement.classList.add('ready');e.viewTransition.ready.catch(()=>{})})</script>
+<link rel="stylesheet" href="style.css?v=74ea1f6958b9"><link rel="stylesheet" href="portfolio.css?v=587b22545022"><script src="portfolio.js?v=f4de6b15a61e" defer blocking="render"></script><script src="motion.js?v=f91e753ff58b" defer></script>
 </head><body id="home" class="folio">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="spark" viewBox="0 0 64 64"><path d="M32 0Q34 29 64 32Q34 34 32 64Q29 34 0 32Q29 29 32 0" fill="currentColor"/></symbol>
