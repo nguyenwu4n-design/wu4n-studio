@@ -23,7 +23,8 @@ const projects=[
 ].map(([id,group,name,cover,service,media,badge])=>({id,group,name,cover,service,media,badge}));
 let pref;try{pref=localStorage.getItem('wu4n.language')}catch{}
 let lang=[new URLSearchParams(location.search).get('lang'),pref].find(v=>['vi','en'].includes(v))||'vi';
-let filter=0,active=null,slide=0,zoomed=false,down=null,dx=0,dy=0,origin=null;
+const groupIds=['all','video','3d','branding','social','packaging','storyboard','vfx'];
+let filter=Math.max(0,groupIds.indexOf(new URLSearchParams(location.search).get('filter'))),active=null,slide=0,zoomed=false,down=null,dx=0,dy=0,origin=null;
 const tr=s=>s.split('|')[lang==='en'?1:0]||s.split('|')[0];
 const viewer=$('#viewer'),stage=$('#stage'),nav=$('#navigation'),menu=$('#menu');
 const trans=$$('[data-en]').map(el=>[el,el.textContent,el.dataset.en]);
@@ -42,7 +43,10 @@ function display(){
  const ribbon='<div class="repeat">'+['Video Editing','VFX','3D Art','Brand Design','Social Design','Packaging'].map((s,i)=>s+'<svg><use href="#'+(i%2?'burst':'spark')+'"/></svg>').join('')+'</div>';
  $('#ribbon').innerHTML=ribbon.repeat(4);
  $('.filters').innerHTML=groups.map((s,i)=>'<button type="button" data-index="'+i+'">'+tr(s)+'</button>').join('');
- $$('.filters button').forEach(b=>b.onclick=()=>{filter=+b.dataset.index;grid()});
+ $$('.filters button').forEach(b=>b.onclick=()=>{filter=+b.dataset.index;
+   const url=new URL(location.href);
+   if(filter)url.searchParams.set('filter',groupIds[filter]);else url.searchParams.delete('filter');
+   history.replaceState(history.state,'',url);grid()});
  $('.reach output').textContent='';grid();motion();
 }
 function grid(){

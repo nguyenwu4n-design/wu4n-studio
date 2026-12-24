@@ -8,8 +8,8 @@
 <title>WU4N Studio — Make It Move</title>
 <link rel="icon" href="quan.png">
 <link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=61c091937749">
-<script src="studio.js?v=1e8d70b9a1a2" defer></script>
+<link rel="stylesheet" href="style.css?v=2d1706107427">
+<script src="studio.js?v=5eee18b62cba" defer></script>
 </head>
 <body id="home">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -66,10 +66,10 @@
 <svg class="twinkle t2" aria-hidden="true"><use href="#spark"/></svg>
 <svg class="twinkle t3" aria-hidden="true"><use href="#spark"/></svg>
 <svg class="rays" viewBox="0 0 100 94" fill="none" aria-hidden="true"><path d="M10 56Q17 26 23 10Q25 3 30 5Q34 6 32 12L14 58Q10 61 10 56M35 64L73 20Q79 14 84 19Q87 23 82 29L39 68Q32 71 35 64M51 82L90 70Q99 69 98 75Q99 81 92 82L52 88Q44 87 51 82" fill="currentColor"/></svg>
-<button id="reelButton" aria-label="Play the 12-second studio reel">
-<svg class="sticker" viewBox="0 0 160 160" aria-hidden="true"><path id="teeth"/><defs><path id="ring" d="M80 80m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs><text><textPath href="#ring" textLength="320.4">PLAY SHOWREEL • PLAY SHOWREEL • </textPath></text></svg>
-<svg class="triangle" aria-hidden="true"><use href="#playIcon"/></svg>
-</button>
+<a id="portfolioBadge" data-folio href="portfolio.html" aria-label="View my portfolio">
+<svg class="sticker" viewBox="0 0 160 160" aria-hidden="true"><path id="teeth"/><defs><path id="ring" d="M80 80m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs><text><textPath href="#ring" textLength="320.4">VIEW PORTFOLIO • VIEW PORTFOLIO • </textPath></text></svg>
+<svg class="folio-arrow" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 33 33 7M8 7h25v25"/></svg>
+</a>
 </div>
 </section>
 <div class="belt"><div id="ribbon" aria-hidden="true"></div><button type="button" id="motion" aria-label="Pause page motion" title="Pause page motion"><span></span><span></span></button></div>
@@ -136,8 +136,4 @@
 <img id="artPreview" hidden alt="">
 </div>
 <div class="description"><p id="artCategory"></p><h3 id="detailTitle"></h3><div id="views" role="group" aria-label="Project images" hidden></div><p id="artText"></p><div class="row"><a href="#contact" class="pill" id="conceptContact">Start a project</a><button class="line" id="nextArt">Next project</button></div></div></dialog>
-<dialog id="player" aria-label="WU4N studio reel"><button class="x" aria-label="Close">×</button>
-<div id="screen" aria-hidden="true"><div id="still" hidden><img id="reelArt" alt=""><canvas id="reelFx" width="1024" height="576" hidden></canvas></div><div id="type"></div><div id="filmBrand">WU4N✳</div></div>
-<div id="controls"><button id="pause">Pause</button><input id="scrub" aria-label="Reel position" type="range" min="0" max="12" step="0.01" value="0"><span id="clock">0:00 / 0:12</span><button id="sound">Sound off</button></div>
-<p class="sr">A twelve-second montage of the TERAVIA title, the Pulse effect demo, a social post, a packaging concept and the TERAVIA identity.</p></dialog>
 </body></html>

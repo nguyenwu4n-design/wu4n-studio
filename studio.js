@@ -111,12 +111,7 @@ const projects=[
 ];
 const detail=one('#detail'),film=one('#sampleFilm'),fxPanel=one('#fxPanel'),fxCanvas=one('#livePulse');
 const picture=one('#artPreview'),views=one('#views');
-let featured=0,fxFrame=0,fxTime=.5,fxBoost=0,fxLast=0,reelPaint=-1;
-function shouldPaintReel(time){
-  const current=Math.floor(time*24);
-  if(current===reelPaint)return false;
-  reelPaint=current;return true;
-}
+let featured=0,fxFrame=0,fxTime=.5,fxBoost=0,fxLast=0;
 drawPulse(one('#fxCover'),.9,.23);
 function stopFX(){
   cancelAnimationFrame(fxFrame);fxFrame=0;fxLast=0;
@@ -378,86 +373,6 @@ one('#copy').onclick=async()=>{
  }catch{showStatus('','manual')}
 };
 
-const player=one('#player'),screenEl=one('#screen'),still=one('#still'),type=one('#type'),scrub=one('#scrub');
-const blue='#1536f2', ink='#101011',yellow='#efff50',aqua='#85ced1';
-// Five disciplines, timed to the 120 BPM soundtrack.
-const edit=[
-  [0,'MAKE',ink,yellow],[.5,'IT',yellow,ink],[.75,'MOVE.',blue,'white'],
-  [1.5,'SHORTS',ink,aqua],[2,0],[3,'VFX',blue,'white'],[3.5,1],
-  [5,'SOCIAL',yellow,ink],[5.5,2],[6.75,'PACKAGING',ink,yellow],[7.25,3],
-  [8.5,'BRAND',aqua,ink],[9,4],[10.5,'WU4N',yellow,ink],[11,'STUDIO',blue,'white'],[11.5,'WU4N',aqua,ink]
-];
-let t=0, startTime=0, playing=false,frame=0,lastBeat=-1, ctx=null, soundOn=false, lastScene=-1;
-function soundHit(i){
-  if(!soundOn||!ctx)return;
-  const o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime;
-  o.type=i%2?'triangle':'sine';
-  o.frequency.setValueAtTime(i%2?[329.63,440,392,493.88][Math.floor(i/2)%4]:140,now);
-  if(i%2===0)o.frequency.exponentialRampToValueAtTime(45,now+.12);
-  g.gain.setValueAtTime(.0001,now);
-  g.gain.exponentialRampToValueAtTime(i%2?.045:.12,now+.008);
-  g.gain.exponentialRampToValueAtTime(.0001,now+.19);
-  o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+.2);
-}
-function paint(){
-  const i=edit.findLastIndex(row=>row[0]<=t);
-  const [at,content,bg,fg]=edit[i];
-  if(i!==lastScene){
-    lastScene=i;
-    const isShot=Number.isInteger(content);
-    still.hidden=!isShot;
-    if(isShot){
-      const fx=content===1, reelImage=one('#reelArt');
-      one('#reelFx').hidden=!fx;reelImage.hidden=fx;
-      if(!fx)reelImage.src=content===4?brandKey:cover(content);
-      still.className='shot'+content;
-      if(fx)drawPulse(one('#reelFx'),.9);
-    }
-    type.textContent=isShot?'':tr(content,({MAKE:'KHUNG',IT:'HÌNH', 'MOVE.':'BIẾT NÓI.',SHORTS:'VIDEO',SOCIAL:'THIẾT KẾ',PACKAGING:'BAO BÌ',BRAND:'THƯƠNG HIỆU'})[content]||content);
-    screenEl.style.backgroundColor=bg||ink;
-    type.style.color=fg||'';
-    type.style.fontSize=type.textContent.length>9?'13cqw':type.textContent.length>7?'16.4cqw':type.textContent.length>5?'21cqw':'24cqw';
-  }
-  if(content===1&&!html.classList.contains('quiet')&&shouldPaintReel(t))drawPulse(one('#reelFx'),t,Math.max(0,1-(t-at)*1.8));
-  const ease=Math.max(0,1-(t-at)/.23)**3;
-  type.style.transform=html.classList.contains('quiet')?'none':'translateY('+ease*25+'%) rotate('+ease*(i%2?-9:9)+'deg)';
-  const beat=Math.floor(t*2);
-  if(lastBeat!==beat&&playing&&t<12)soundHit(beat);
-  lastBeat=beat;scrub.value=t;
-  one('#clock').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:12';
-}
-function pause(){
-  playing=false;cancelAnimationFrame(frame);
-  one('#pause').textContent=t>=12?tr('Replay','Phát lại'):tr('Play','Phát');
-}
-function tick(){
-  if(!playing)return;
-  t=Math.min(12,(performance.now()-startTime)/1000);
-  paint();
-  if(t>=12){pause();return}
-  frame=requestAnimationFrame(tick);
-}
-function play(){
-  if(t>=12)t=0;
-  startTime=performance.now()-t*1000;
-  playing=true;one('#pause').textContent=tr('Pause','Tạm dừng');tick();
-}
-one('#reelButton').onclick=()=>{
-  t=0;lastBeat=-1;lastScene=-1;
-  player.showModal();play();
-};
-one('#pause').onclick=()=>playing?pause():play();
-scrub.oninput=()=>{t=+scrub.value;startTime=performance.now()-t*1000;paint();if(!playing)pause()};
-one('#sound').onclick=async()=>{
-  try{
-    ctx??=new AudioContext();await ctx.resume();soundOn=!soundOn;
-    one('#sound').textContent=soundOn?tr('Sound on','Bật tiếng'):tr('Sound off','Tắt tiếng');
-    if(soundOn&&playing)soundHit(Math.floor(t*2));
-  }catch{one('#sound').textContent=tr('Audio unavailable','Không có âm thanh');one('#sound').disabled=true}
-};
-player.addEventListener('close',()=>{pause();soundOn=false;one('#sound').textContent=tr('Sound off','Tắt tiếng')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
-
 const viServices=['Video ngắn','Kỹ xảo VFX','Thiết kế mạng xã hội','Thiết kế bao bì','Nhận diện thương hiệu','Khác / Chưa xác định'];
 const services=[...tags,'Other / Not sure yet'];
 const serviceName=name=>lang==='vi'?viServices[services.indexOf(name)]||name:name;
@@ -504,8 +419,8 @@ function wireLanguages(){
  set('.lead p','Chào bạn, mình là Quân. Mình dựng video ngắn, làm kỹ xảo và thiết kế nhận diện thương hiệu tại WU4N Studio.');
  textNode('.lead a','Xem dự án');
  set('.portrait img','Quân với mái tóc xoăn và cặp kính đang mỉm cười','alt');
- set('#reelButton','Xem video giới thiệu dài 12 giây','aria-label');
- set('.sticker textPath','XEM SHOWREEL • XEM SHOWREEL • ');
+ set('#portfolioBadge','Xem portfolio của mình','aria-label');
+ set('.sticker textPath','XEM PORTFOLIO • XEM PORTFOLIO • ');
  textNode('#work h2','Dự án nổi bật');
  set('.peek',['Xem video','Thử hiệu ứng','Xem bài đăng','Xem hai mẫu','Xem bộ nhận diện']);
  set('.caption strong',viServices);
@@ -537,8 +452,6 @@ function wireLanguages(){
  set('dialog .x','Đóng','aria-label');set('#boost','Tạo xung');
  set('#livePulse','Vòng hạt xanh chuyển động','aria-label');
  set('#conceptContact','Gửi yêu cầu');set('#nextArt','Dự án tiếp theo');
- set('#player','Video giới thiệu WU4N Studio','aria-label');set('#scrub','Vị trí phát video','aria-label');
- set('#player .sr','Đoạn phim 12 giây giới thiệu mô hình TERAVIA, hiệu ứng Pulse, bài đăng mạng xã hội, thiết kế bao bì và bộ nhận diện TERAVIA.');
  set('meta[name=description]','Trung Quân, nhà thiết kế và dựng phim tại Hà Nội. Dựng video ngắn, kỹ xảo VFX, thiết kế mạng xã hội, bao bì và nhận diện thương hiệu.','content');
  all('[data-vi]').forEach(el=>add(el,el.dataset.vi));
  function apply(next){
@@ -551,8 +464,6 @@ function wireLanguages(){
    drawRibbon();quiet(html.classList.contains('quiet'));
    updateContact();updateMoney();refreshNotice();
    sendLabel.textContent=sending?tr('Sending…','Đang gửi…'):tr('Send to Quân','Gửi cho Quân');
-   one('#sound').textContent=soundOn?tr('Sound on','Bật tiếng'):tr('Sound off','Tắt tiếng');
-   one('#pause').textContent=playing?tr('Pause','Tạm dừng'):tr('Play','Phát');
  }
  all('#language button').forEach(el=>el.onclick=()=>{
    const next=el.dataset.lang;
@@ -570,5 +481,10 @@ wireLanguages();
 const params=new URLSearchParams(location.search);
 const requestedService=params.get('service');
 if(tags.includes(requestedService))fields.service.value=requestedService;
-if(params.get('work')==='pulse')showArt(1);
+const projectIndex=['reel','pulse','social','packaging','identity'].indexOf(params.get('work'));
+if(projectIndex>=0)showArt(projectIndex);
+const offer=Number(params.get('offer'));
+if(Number.isInteger(offer)&&offer>0&&offer<=tags.length){
+  all('#services details').forEach((d,i)=>d.open=i===offer-1);
+}
 loadRate();
