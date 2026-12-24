@@ -2,14 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#85ced1">
 <meta name="description" content="I’m Trung Quân, the video editor and designer behind WU4N Studio in Hanoi. Work with me on short videos, VFX, social graphics, packaging and brand identities.">
 <title>WU4N Studio — Make It Move</title>
-<link rel="icon" href="quan.png">
-<link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=2d1706107427">
-<script src="studio.js?v=5eee18b62cba" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WU4N Studio">
+<meta property="og:title" content="WU4N Studio — Make It Move">
+<meta property="og:description" content="Short videos, VFX, social graphics, packaging and brand identities by Trung Quân in Hanoi.">
+<meta property="og:url" content="https://nguyenwu4n-design.github.io/wu4n-studio/">
+<meta property="og:image" content="https://nguyenwu4n-design.github.io/wu4n-studio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nguyenwu4n-design.github.io/wu4n-studio/">
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('ready')})</script>
+<link rel="stylesheet" href="style.css?v=0d15ce5061ef">
+<script src="studio.js?v=51d18013c3b1" defer blocking="render"></script>
+<script src="motion.js?v=f91e753ff58b" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WU4N Studio","url":"https://nguyenwu4n-design.github.io/wu4n-studio/","image":"https://nguyenwu4n-design.github.io/wu4n-studio/og.jpg","email":"nguyenwu4n@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hà Nội","addressCountry":"VN"},"founder":{"@type":"Person","name":"Nguyễn Trung Quân","jobTitle":"Video Editor & Graphic Designer","url":"https://nguyenwu4n-design.github.io/wu4n-studio/portfolio.html"},"knowsLanguage":["vi","en"]}</script>
 </head>
 <body id="home">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +52,7 @@
 <div class="scene">
 <div class="float">
   <div class="portrait">
-    <img src="quan.png" alt="Quân smiling, with curly black hair and glasses" width="1254" height="1254" fetchpriority="high">
+    <img src="quan.webp" srcset="quan-640.webp 640w, quan.webp 1254w" sizes="(max-width:760px) 330px, 43vw" alt="Quân smiling, with curly black hair and glasses" width="1254" height="1254" fetchpriority="high">
     <svg class="blink" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
       <defs>
         <!-- Clip each eyelid inside its lens, in the original portrait coordinates. -->
@@ -75,23 +90,24 @@
 <div class="belt"><div id="ribbon" aria-hidden="true"></div><button type="button" id="motion" aria-label="Pause page motion" title="Pause page motion"><span></span><span></span></button></div>
 <section id="work" class="paper">
 <div class="wrap block">
-<div class="chapter"><h2>Selected work<span>.</span></h2></div>
+<div class="chapter"><h2>Selected work<span>.</span></h2><a class="line more" data-folio href="portfolio.html"><span data-vi="Xem tất cả dự án">See all projects</span> <i aria-hidden="true">↗</i></a></div>
 <div id="gallery">
 <button type="button" data-art="0" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1280" height="720" loading="lazy" src="showcase.jpg" alt="TERAVIA 3D modeling showcase"><span class="eyelet"><svg aria-hidden="true"><use href="#playIcon"/></svg> 1:27</span><span class="peek">Watch film</span></span><span class="caption"><strong>Shorts Video</strong><span>TERAVIA · 3D Showreel</span></span></button>
 <button type="button" data-art="1" class="piece" aria-haspopup="dialog"><span class="frame"><canvas class="pic" width="1024" height="576" id="fxCover" role="img" aria-label="An electric blue particle ring"></canvas><span class="peek">Try effect</span></span><span class="caption"><strong>VFX Editing</strong><span>Pulse · Interactive demo</span></span></button>
-<button type="button" data-art="2" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1080" height="1440" loading="lazy" src="teravia-social.png" alt="Four explorers around a glowing sword in TERAVIA"><span class="peek">View post</span></span><span class="caption"><strong>Social Design</strong><span>TERAVIA · Social post</span></span></button>
-<button type="button" data-art="3" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1536" height="1024" loading="lazy" src="zest.webp" alt="Orange and cream citrus packaging concept"><span class="peek">View both</span></span><span class="caption"><strong>Packaging</strong><span>Zest (AI concept) & cup box</span></span></button>
-<button type="button" data-art="4" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1086" height="1448" loading="lazy" src="poster.webp" alt="A framed TERAVIA campaign poster at a bus stop"><span class="peek">View identity</span></span><span class="caption"><strong>Brand Design</strong><span>TERAVIA · Visual identity</span></span></button>
+<button type="button" data-art="2" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1080" height="1440" loading="lazy" src="teravia-social.webp" srcset="teravia-social-800.webp 800w, teravia-social.webp 1080w" sizes="(max-width:590px) 90vw, (max-width:760px) 44vw, 29vw" alt="Four explorers around a glowing sword in TERAVIA"><span class="peek">View post</span></span><span class="caption"><strong>Social Design</strong><span>TERAVIA · Social post</span></span></button>
+<button type="button" data-art="3" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1536" height="1024" loading="lazy" src="zest.webp" srcset="zest-800.webp 800w, zest-1400.webp 1400w" sizes="(max-width:590px) 180vw, (max-width:760px) 88vw, 58vw" alt="Orange and cream citrus packaging concept"><span class="peek">View both</span></span><span class="caption"><strong>Packaging</strong><span>Zest (AI concept) & cup box</span></span></button>
+<button type="button" data-art="4" class="piece" aria-haspopup="dialog"><span class="frame"><img class="pic" width="1086" height="1448" loading="lazy" src="poster.webp" srcset="poster-800.webp 800w, poster.webp 1086w" sizes="(max-width:760px) 90vw, 29vw" alt="A framed TERAVIA campaign poster at a bus stop"><span class="peek">View identity</span></span><span class="caption"><strong>Brand Design</strong><span>TERAVIA · Visual identity</span></span></button>
 </div></div></section>
-<section id="services"><div class="block wrap split"><h2>What<br>I do<span>.</span></h2>
+<section id="services"><div class="block wrap split"><div class="offer"><h2>What<br>I do<span>.</span></h2>
+<button type="button" id="deck" tabindex="-1" aria-hidden="true"><span class="card"><img loading="lazy" src="showcase-800.webp" alt=""></span><span class="card"><canvas width="640" height="480"></canvas></span><span class="card"><img loading="lazy" src="teravia-social-800.webp" alt=""></span><span class="card"><img loading="lazy" src="zest-800.webp" alt=""></span><span class="card"><img loading="lazy" src="poster-800.webp" alt=""></span></button></div>
 <div id="service-list">
-<details open><summary>Shorts Video</summary><p>I turn your footage into short edits for TikTok, Reels and YouTube Shorts. I handle the cuts, sound mix and captions for each platform.</p></details>
-<details><summary>VFX Editing</summary><p>I track movement, clean up shots and composite effects into your footage. Send me a sample clip and a reference for the look you want.</p></details>
-<details><summary>Social Design</summary><p>I design posts, carousels, Stories and covers that keep your message easy to read on a phone.</p></details>
-<details><summary>Packaging</summary><p>I design labels, box dielines and product mockups. Share your dimensions and printer’s specifications so I can prepare the artwork for print.</p></details>
-<details><summary>Brand Design</summary><p>I create logos, choose colors and typefaces, and put together guidelines for using them across social media, websites and print.</p></details>
+<details open><summary>Shorts Video</summary><p>I turn your footage into short edits for TikTok, Reels and YouTube Shorts. I handle the cuts, sound mix and captions for each platform.</p><div class="go"><button type="button" data-show="0" data-vi="Xem ví dụ">See an example</button><a href="#contact" data-quote="0" data-vi="Nhận báo giá">Get a quote</a></div></details>
+<details><summary>VFX Editing</summary><p>I track movement, clean up shots and composite effects into your footage. Send me a sample clip and a reference for the look you want.</p><div class="go"><button type="button" data-show="1" data-vi="Xem ví dụ">See an example</button><a href="#contact" data-quote="1" data-vi="Nhận báo giá">Get a quote</a></div></details>
+<details><summary>Social Design</summary><p>I design posts, carousels, Stories and covers that keep your message easy to read on a phone.</p><div class="go"><button type="button" data-show="2" data-vi="Xem ví dụ">See an example</button><a href="#contact" data-quote="2" data-vi="Nhận báo giá">Get a quote</a></div></details>
+<details><summary>Packaging</summary><p>I design labels, box dielines and product mockups. Share your dimensions and printer’s specifications so I can prepare the artwork for print.</p><div class="go"><button type="button" data-show="3" data-vi="Xem ví dụ">See an example</button><a href="#contact" data-quote="3" data-vi="Nhận báo giá">Get a quote</a></div></details>
+<details><summary>Brand Design</summary><p>I create logos, choose colors and typefaces, and put together guidelines for using them across social media, websites and print.</p><div class="go"><button type="button" data-show="4" data-vi="Xem ví dụ">See an example</button><a href="#contact" data-quote="4" data-vi="Nhận báo giá">Get a quote</a></div></details>
 </div></div></section>
-<section id="studio"><div class="wrap block split"><h2>About me<span>.</span></h2><div class="about"><p>I’m Trung Quân. I run WU4N Studio from Hanoi, Vietnam, and work with clients worldwide.</p><p>WU4N is a one-person studio. You’ll work directly with me from the first brief to the final files. I’ll share a rough cut or an early design so you can give feedback while the project takes shape.</p><a class="pill" data-folio href="portfolio.html">My portfolio ↗</a></div></div></section>
+<section id="studio"><div class="wrap block split"><h2>About me<span>.</span></h2><div class="about"><p>I’m Trung Quân. I run WU4N Studio from Hanoi, Vietnam, and work with clients worldwide.</p><p>WU4N is a one-person studio. You’ll work directly with me from the first brief to the final files. I’ll share a rough cut or an early design so you can give feedback while the project takes shape.</p><div class="sign"><a class="pill" data-folio href="portfolio.html">My portfolio ↗</a><p class="clock"><svg aria-hidden="true"><use href="#spark"/></svg><span data-vi="Hà Nội">Hanoi</span> <time></time></p></div></div></div></section>
 <section id="contact" class="paper" aria-labelledby="formTitle"><div class="block wrap split">
 <div class="contact-lead"><h2 id="formTitle">Let’s talk<span>.</span></h2>
 <p>Tell me what you’re making and when you need it. I’ll use your brief to put together a quote for your project.</p>
@@ -127,7 +143,8 @@
 <p class="small privacy">I keep your brief in a private Google Sheet and receive a copy by email so I can review your project and reply.</p>
 </form></div></section>
 </main>
-<footer class="wrap"><a href="#home" class="logo" aria-label="WU4N home"><svg><use href="#wordmark"/></svg></a><a href="#home">Back to top</a></footer>
+<footer class="wrap"><a href="#home" class="logo" aria-label="WU4N home"><svg><use href="#wordmark"/></svg></a><a href="#home">Back to top ↑</a></footer>
+<a class="pill dock" href="#contact"><b data-vi="Gửi yêu cầu">Start a project</b> <span aria-hidden="true">+</span></a>
 <dialog id="detail" aria-labelledby="detailTitle" aria-describedby="artText">
 <button class="x" aria-label="Close">×</button>
 <div class="mediaStage">
